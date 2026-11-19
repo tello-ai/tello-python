@@ -268,7 +268,8 @@ asyncio.run(main())
 
 | HTTP | `code` | 의미 |
 | --- | --- | --- |
-| 401 | `unauthenticated` | 키가 없거나 잘못됐거나 폐기됨 |
+| 401 | `unauthenticated` | 키가 없거나 잘못됐거나 폐기·만료됨 |
+| 403 | `ip_not_allowed` | 서버용 키의 허용 IP 밖에서 호출함(`data.ip`: 판정한 주소, 모르면 `null`) |
 | 403 | `insufficient_scope` | 키에 권한이 없음(`data.requiredScope`) |
 | 404 | `tool_not_found` / `agent_not_found` / `crew_not_found` | 이 계정에 없는 항목 |
 | 404 | `crew_generation_not_found` / `draft_not_found` | 없는 작업·초안 |
@@ -311,7 +312,7 @@ uv run python examples/call_summary.py     # 게이트로 막아 둔 라이브 �
 
 ## 8. 버전 호환성
 
-`tello-ai-sdk 0.1.x`는 Tello WS 프로토콜 `1.0`을 구현합니다.
+`tello-ai-sdk 0.1.x`·`0.2.x`는 Tello WS 프로토콜 `1.0`을 구현합니다.
 
 프레임 계약 전문은 [`docs/protocol/sdk-ws.v1.md`](docs/protocol/sdk-ws.v1.md)에
 있고, [`docs/events/sdk-events.v1.schema.json`](docs/events/sdk-events.v1.schema.json)과

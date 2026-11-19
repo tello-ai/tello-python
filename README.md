@@ -270,7 +270,8 @@ applied**: check with `get`/`list` before resending.
 
 | HTTP | `code` | meaning |
 | --- | --- | --- |
-| 401 | `unauthenticated` | key missing, wrong or revoked |
+| 401 | `unauthenticated` | key missing, wrong, revoked or expired |
+| 403 | `ip_not_allowed` | the key's allowed IP list excludes the caller (`data.ip`: the address judged, or `null`) |
 | 403 | `insufficient_scope` | the key lacks the scope (`data.requiredScope`) |
 | 404 | `tool_not_found` / `agent_not_found` / `crew_not_found` | no such item in this account |
 | 404 | `crew_generation_not_found` / `draft_not_found` | no such job or draft |
@@ -312,7 +313,7 @@ They place real calls. Read [`examples/README.md`](https://github.com/tello-ai/t
 
 ## 8. Version compatibility
 
-`tello-ai-sdk 0.1.x` implements Tello WS protocol `1.0`.
+`tello-ai-sdk 0.1.x` and `0.2.x` implement Tello WS protocol `1.0`.
 
 The full frame contract is in [`docs/protocol/sdk-ws.v1.md`](https://github.com/tello-ai/tello-python/blob/main/docs/protocol/sdk-ws.v1.md),
 with [`docs/events/sdk-events.v1.schema.json`](https://github.com/tello-ai/tello-python/blob/main/docs/events/sdk-events.v1.schema.json)
